@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Roast to Lose</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    font-weight: 900;
+    margin: 12px 0 4px;
+    letter-spacing: -1.5px;
+    line-height: 0.9;
+  }
+  .subtitle {
+    font-size: 1.05rem;
+    margin-bottom: 24px;
+    opacity: 0.75;
+    font-weight: 500;
+  }
+  .card {
+    background: #fff;
+    color: #000;
+    padding: 32px 24px;
+    border-radius: 10px;
+    font-size: clamp(1.4rem, 5vw, 1.9rem);
+    font-weight: 700;
+    max-width: 480px;
+    width: 100%;
+    margin: 8px 0 20px;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.25;
+    box-shadow: 0 8px 0 #333;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  button {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 14px 22px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-family: inherit;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+  .status {
+    margin: 16px 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .note {
+    margin-top: 28px;
+    font-size: 0.85rem;
+    opacity: 0.55;
+    max-width: 520px;
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+  <h1>ROAST<br>TO LOSE</h1>
+  <div class="subtitle">Three daily fat jokes to get your ass moving</div>
+
+  <div class="card" id="roastCard">Tap for a roast.</div>
+
+  <div class="buttons">
+    <button onclick="newRoast()">New Roast</button>
+    <button onclick="testNotification()">Test Notification</button>
+    <button onclick="enableNotifications()">Enable Daily Roasts</button>
+  </div>
+
+  <div class="status" id="status">Notifications: Not enabled</div>
+
+  <div class="note">
+    Scheduled for 8:00 AM, 2:00 PM, and 8:00 PM local time.<br><br>
+    On your phone: Allow notifications when prompted, then Add to Home Screen for an app-like experience. Notifications work best while the page/tab is open or the PWA is running. This is pure humor — actual weight loss still requires diet and movement.
+  </div>
+
+<script>
+const roasts = [
+  "You're not fat. You're just extremely easy to see.",
+  "Your scale just filed a restraining order.",
+  "The only thing thinner than your excuses is your willpower.",
+  "You're so large you have your own gravitational pull.",
+  "Your jeans are filing for workers' comp.",
+  "Time to trade the couch for a treadmill, tubby.",
+  "You're not big-boned. You're just big.",
+  "Your shadow weighs more than most people.",
+  "Congratulations — you're the reason the chair has a weight limit.",
+  "You're so fat, when you wear yellow people yell 'Taxi!'",
+  "Your belly button is so deep it has an echo.",
+  "You're not chubby. You're just... no, you're chubby.",
+  "The only running you do is from responsibility.",
+  "Your stomach is a no-man's land.",
+  "You're one donut away from needing a crane.",
+  "Your love handles have their own love handles.",
+  "You're so out of shape even your shadow is panting.",
+  "The gym called. It hung up when it saw your name.",
+  "You're not overweight. Gravity is just stronger around you.",
+  "Your body is a work of art. Abstract art.",
+  "Time to lose the spare tire before it becomes a spare plane.",
+  "You're so fat your blood type is Ragu.",
+  "The only thing getting exercise is your excuses.",
+  "Your reflection just blocked you.",
+  "You're not fat. You're just well-marinated in bad decisions.",
+  "The couch has claimed you as its own.",
+  "You're so large GPS recalculates when you sit down.",
+  "Your snacks have snacks.",
+  "It's not a belly. It's a front butt.",
+  "Your stomach has its own weather system.",
+  "You're so fat you need a GPS to find your toes.",
+  "The only thing getting thinner is your patience with yourself.",
+  "Your body called. It wants a refund.",
+  "You're not heavy. You're just densely packed with regret.",
+  "Even your stretch marks are stretching."
+];
+
+function getRandomRoast() {
+  return roasts[Math.floor(Math.random() * roasts.length)];
+}
+
+function newRoast() {
+  document.getElementById('roastCard').textContent = getRandomRoast();
+}
+
+function updateStatus(msg) {
+  document.getElementById('status').textContent = 'Notifications: ' + msg;
+}
+
+function sendNotification(body, title = 'Roast to Lose') {
+  if (Notification.permission === 'granted') {
+    new Notification(title, {
+      body: body,
+      icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="white"/><text y="70" font-size="60" font-family="Helvetica" font-weight="900" fill="black">R</text></svg>'
+    });
+  }
+}
+
+function testNotification() {
+  if (Notification.permission === 'granted') {
+    sendNotification(getRandomRoast(), 'Test Roast');
+  } else if (Notification.permission !== 'denied') {
+    Notification.requestPermission().then(perm => {
+      if (perm === 'granted') {
+        sendNotification(getRandomRoast(), 'Test Roast');
+        updateStatus('Enabled');
+        startScheduler();
+      } else {
+        updateStatus('Denied');
+      }
+    });
+  } else {
+    alert('Notifications are blocked. Enable them in your browser settings.');
+  }
+}
+
+function enableNotifications() {
+  if (!('Notification' in window)) {
+    alert('This browser does not support notifications.');
+    return;
+  }
+  Notification.requestPermission().then(perm => {
+    if (perm === 'granted') {
+      updateStatus('Enabled — checking 3× daily');
+      startScheduler();
+      newRoast();
+    } else {
+      updateStatus('Denied');
+    }
+  });
+}
+
+let schedulerRunning = false;
+function startScheduler() {
+  if (schedulerRunning) return;
+  schedulerRunning = true;
+  setInterval(checkAndNotify, 20000); // check every 20 seconds
+  checkAndNotify(); // immediate check
+}
+
+function checkAndNotify() {
+  if (Notification.permission !== 'granted') return;
+
+  const now = new Date();
+  const hour = now.getHours();
+  const minute = now.getMinutes();
+  const today = now.toDateString();
+
+  const slots = [
+    { h: 8,  key: 'morning',    label: 'Morning Roast' },
+    { h: 14, key: 'afternoon',  label: 'Afternoon Roast' },
+    { h: 20, key: 'night',      label: 'Night Roast' }
+  ];
+
+  slots.forEach(slot => {
+    if (hour === slot.h && minute < 3) { // window of a few minutes
+      const storageKey = 'last_' + slot.key;
+      if (localStorage.getItem(storageKey) !== today) {
+        sendNotification(getRandomRoast(), slot.label);
+        localStorage.setItem(storageKey, today);
+      }
+    }
+  });
+}
+
+// Init
+newRoast();
+if (Notification.permission === 'granted') {
+  updateStatus('Already enabled');
+  startScheduler();
+} else if (Notification.permission === 'denied') {
+  updateStatus('Blocked — enable in browser settings');
+}
+</script>
+</body>
+</html>
